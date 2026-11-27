@@ -1,0 +1,7 @@
+replicaCount: 3
+config:
+  APP_ENV: production
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8

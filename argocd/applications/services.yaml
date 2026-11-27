@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: platform-services
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - service: service-one
+            environment: staging
+          - service: service-two
+            environment: staging
+          - service: service-three
+            environment: staging
+          - service: service-one
+            environment: production
+          - service: service-two
+            environment: production
+          - service: service-three
+            environment: production
+  template:
+    metadata:
+      name: '{{service}}-{{environment}}'
+    spec:
+      project: platform-project
+      source:
+        repoURL: https://github.com/Ridwan-36/k8s-gitops-config.git
+        targetRevision: main
+        path: apps/{{service}}
+        helm:
+          valueFiles:
+            - values-{{environment}}.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{environment}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
