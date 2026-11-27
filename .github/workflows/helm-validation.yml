@@ -1,0 +1,28 @@
+name: Helm Chart Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.22.0
+      - name: Lint and render all charts
+        run: |
+          set -e
+          for chart in apps/*; do
+            helm lint "$chart"
+            helm template test "$chart" -f "$chart/values-staging.yaml" >/dev/null
+            helm template test "$chart" -f "$chart/values-production.yaml" >/dev/null
+          done
