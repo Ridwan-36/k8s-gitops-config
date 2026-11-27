@@ -1,0 +1,26 @@
+groups:
+  - name: platform-alerts
+    rules:
+      - alert: PrometheusTargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A Prometheus scrape target is down"
+
+      - alert: PodRestartThresholdExceeded
+        expr: kube_pod_container_status_restarts_total > 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container restart count exceeded 3"
+
+      - alert: NodeExporterDown
+        expr: up{job="node-exporter"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Node Exporter is unavailable"
