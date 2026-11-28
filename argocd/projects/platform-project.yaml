@@ -6,15 +6,17 @@ metadata:
 spec:
   description: GitOps project for platform microservices
   sourceRepos:
-    - https://github.com/Ridwan-36/k8s-gitops-config.git
+  - https://github.com/Ridwan-36/k8s-gitops-config.git
   destinations:
-    - namespace: staging
-      server: https://kubernetes.default.svc
-    - namespace: production
-      server: https://kubernetes.default.svc
+  - namespace: staging
+    server: https://kubernetes.default.svc
+  - namespace: production
+    server: https://kubernetes.default.svc
+  - namespace: argocd
+    server: https://kubernetes.default.svc
   clusterResourceWhitelist:
-    - group: ""
-      kind: Namespace
+  - group: ''
+    kind: Namespace
   namespaceResourceWhitelist:
-    - group: "*"
-      kind: "*"
+  - group: '*'
+    kind: '*'
