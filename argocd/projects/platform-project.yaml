@@ -4,28 +4,32 @@ metadata:
   name: platform-project
   namespace: argocd
 spec:
-  description: GitOps project for platform microservices
+  description: GitOps project for platform services and monitoring
   sourceRepos:
-  - https://github.com/Ridwan-36/k8s-gitops-config.git
-  - https://kubernetes-sigs.github.io/metrics-server/
+    - https://github.com/Ridwan-36/k8s-gitops-config.git
+    - https://kubernetes-sigs.github.io/metrics-server/
+    - https://prometheus-community.github.io/helm-charts
+    - https://grafana.github.io/helm-charts
   destinations:
-  - namespace: staging
-    server: https://kubernetes.default.svc
-  - namespace: production
-    server: https://kubernetes.default.svc
-  - namespace: argocd
-    server: https://kubernetes.default.svc
-  - namespace: kube-system
-    server: https://kubernetes.default.svc
+    - namespace: staging
+      server: https://kubernetes.default.svc
+    - namespace: production
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+    - namespace: kube-system
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
   clusterResourceWhitelist:
-  - group: ''
-    kind: Namespace
-  - group: apiregistration.k8s.io
-    kind: APIService
-  - group: rbac.authorization.k8s.io
-    kind: ClusterRole
-  - group: rbac.authorization.k8s.io
-    kind: ClusterRoleBinding
+    - group: ""
+      kind: Namespace
+    - group: apiregistration.k8s.io
+      kind: APIService
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
   namespaceResourceWhitelist:
-  - group: '*'
-    kind: '*'
+    - group: "*"
+      kind: "*"
