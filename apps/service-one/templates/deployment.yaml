@@ -11,6 +11,10 @@ spec:
       app.kubernetes.io/name: {{ include "service.name" . }}
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9113"
+        prometheus.io/path: "/metrics"
       labels:
         app.kubernetes.io/name: {{ include "service.name" . }}
     spec:
@@ -24,6 +28,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "service.name" . }}-config
+          volumeMounts:
+            - name: nginx-logs
+              mountPath: /var/log/nginx
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           livenessProbe:
@@ -38,3 +45,34 @@ spec:
               port: http
             initialDelaySeconds: 5
             periodSeconds: 5
+        - name: nginx-log-exporter
+          image: nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c", "/opt/exporter/exporter.sh & exec nginx -g 'daemon off;' -c /opt/exporter/nginx.conf"]
+          ports:
+            - name: metrics
+              containerPort: 9113
+          volumeMounts:
+            - name: nginx-logs
+              mountPath: /var/log/nginx
+              readOnly: true
+            - name: exporter-script
+              mountPath: /opt/exporter
+              readOnly: true
+            - name: metrics-data
+              mountPath: /metrics
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 50m
+              memory: 48Mi
+      volumes:
+        - name: nginx-logs
+          emptyDir: {}
+        - name: exporter-script
+          configMap:
+            name: {{ include "service.name" . }}-log-exporter
+        - name: metrics-data
+          emptyDir: {}

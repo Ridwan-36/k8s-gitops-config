@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "service.name" . }}-log-exporter
+data:
+  exporter.sh: |
+    #!/bin/sh
+    mkdir -p /metrics
+    touch /metrics/metrics
+    while true; do
+      if [ -f /var/log/nginx/access.log ]; then
+        awk '
+          BEGIN {
+            print "# HELP nginx_http_requests_total Total HTTP requests from NGINX access logs"
+            print "# TYPE nginx_http_requests_total counter"
+          }
+          {
+            status=$9
+            if (status ~ /^[0-9][0-9][0-9]$/) count[status]++
+          }
+          END {
+            for (status in count)
+              printf "nginx_http_requests_total{status=\"%s\"} %d\n", status, count[status]
+          }
+        ' /var/log/nginx/access.log > /metrics/metrics.tmp
+        mv /metrics/metrics.tmp /metrics/metrics
+      fi
+      sleep 5
+    done
+  nginx.conf: |
+    events {
+      worker_connections 64;
+    }
+    http {
+      server {
+        listen 9113;
+        location = /metrics {
+          default_type text/plain;
+          alias /metrics/metrics;
+        }
+      }
+    }
