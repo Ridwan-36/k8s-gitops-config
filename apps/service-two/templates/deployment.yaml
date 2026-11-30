@@ -48,14 +48,13 @@ spec:
         - name: nginx-log-exporter
           image: nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          command: ["/bin/sh", "-c", "/opt/exporter/exporter.sh & exec nginx -g 'daemon off;' -c /opt/exporter/nginx.conf"]
+          command: ["/bin/sh", "-c", "/bin/sh /opt/exporter/exporter.sh & exec nginx -g 'daemon off;' -c /opt/exporter/nginx.conf"]
           ports:
             - name: metrics
               containerPort: 9113
           volumeMounts:
             - name: nginx-logs
               mountPath: /var/log/nginx
-              readOnly: true
             - name: exporter-script
               mountPath: /opt/exporter
               readOnly: true
