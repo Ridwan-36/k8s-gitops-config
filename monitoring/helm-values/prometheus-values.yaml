@@ -79,10 +79,6 @@ serverFiles:
     rule_files:
     - /etc/config/alerting_rules.yml
     scrape_configs:
-    - job_name: prometheus
-      static_configs:
-      - targets:
-        - localhost:9090
     - job_name: node-exporter
       static_configs:
       - targets:
@@ -92,39 +88,6 @@ serverFiles:
       static_configs:
       - targets:
         - platform-prometheus-kube-state-metrics:8080
-    - job_name: kubernetes-services
-      kubernetes_sd_configs:
-      - role: endpoints
-      relabel_configs:
-      - source_labels:
-        - __meta_kubernetes_service_annotation_prometheus_io_scrape
-        action: keep
-        regex: 'true'
-      - source_labels:
-        - __meta_kubernetes_service_annotation_prometheus_io_path
-        action: replace
-        target_label: __metrics_path__
-        regex: (.+)
-      - source_labels:
-        - __meta_kubernetes_namespace
-        action: keep
-        regex: staging|production|monitoring
-    - job_name: kubernetes-nodes
-      scheme: https
-      kubernetes_sd_configs:
-      - role: node
-      bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
-      tls_config:
-        insecure_skip_verify: true
-      relabel_configs:
-      - action: labelmap
-        regex: __meta_kubernetes_node_label_(.+)
-      - target_label: __address__
-        replacement: kubernetes.default.svc:443
-      - source_labels:
-        - __meta_kubernetes_node_name
-        target_label: __metrics_path__
-        replacement: /api/v1/nodes/${1}/proxy/metrics
     - job_name: kubernetes-cadvisor
       scheme: https
       metrics_path: /metrics/cadvisor
