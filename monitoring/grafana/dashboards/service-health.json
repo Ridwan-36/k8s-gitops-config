@@ -204,7 +204,7 @@
       },
       "targets": [
         {
-          "expr": "100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-one-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-one-.*\"}[5m])), 0.001)",
+          "expr": "(100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-one-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-one-.*\"}[5m])), 0.001)) OR (0 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-one-.*\"}[5m])))",
           "refId": "A"
         }
       ]
@@ -250,7 +250,7 @@
       },
       "targets": [
         {
-          "expr": "100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-two-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-two-.*\"}[5m])), 0.001)",
+          "expr": "(100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-two-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-two-.*\"}[5m])), 0.001)) OR (0 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-two-.*\"}[5m])))",
           "refId": "A"
         }
       ]
@@ -296,7 +296,7 @@
       },
       "targets": [
         {
-          "expr": "100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-three-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-three-.*\"}[5m])), 0.001)",
+          "expr": "(100 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-three-.*\",status=~\"4..|5..\"}[5m])) / clamp_min(sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-three-.*\"}[5m])), 0.001)) OR (0 * sum by (pod) (rate(nginx_http_requests_total{namespace=\"production\",pod=~\"service-three-.*\"}[5m])))",
           "refId": "A"
         }
       ]
